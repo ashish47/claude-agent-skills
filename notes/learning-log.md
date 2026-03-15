@@ -1,43 +1,37 @@
-# Learning Log
+# Notes
 
-## Key Takeaways
+## Skills Architecture
 
-### L1 - Introduction to Skills
-- Skills provide structured instructions that guide Claude's behavior for specific tasks
-- A SKILL.md file defines the skill with instructions, references, and expected outputs
-- Skills can dramatically improve output quality vs. ad-hoc prompting
+- A SKILL.md file defines structured instructions, references, and expected outputs
+- Skills are portable across Claude.ai, Claude Desktop, and other compatible apps via an open standard
+- Skills can embed executable code (Python scripts), not just prompt instructions
+- Reference files within skills give Claude access to domain-specific knowledge
 
-### L2 - Foundations
-- Understanding the open standard behind skills
-- Skills are portable across Claude.ai, Claude Desktop, and other compatible AI applications
+## Time Series Diagnostics
 
-### L3 - Brand Guidelines & Enhanced Skills
-- Skills can embed brand guidelines (tone, colors, logos) for consistent outputs
-- Reference files within skills allow Claude to access domain-specific knowledge
-- Enhanced skills build upon basic ones with richer context
+- Built a full diagnostic pipeline: data quality checks, distribution stats, stationarity tests, seasonal decomposition
+- ADF and KPSS tests complement each other — ADF tests for unit root, KPSS tests for trend stationarity
+- STL decomposition cleanly separates trend, seasonal, and residual components
+- ACF/PACF patterns directly inform model selection (AR vs MA vs ARIMA)
+- Box-Cox transform recommendations help stabilize variance before modeling
 
-### L4 - Custom Skills
-- Time-series analysis skill: wraps Python scripts for automated data analysis
-- Practice question generation: uses LaTeX templates for formatted educational content
-- Custom skills can include executable code, not just instructions
+## Task CLI Design Decisions
 
-### L5 - Skills with Code (API)
-- Using the Claude API programmatically with skills
-- Working with real datasets (city data, retail sales)
-- Combining skills with Jupyter notebooks for interactive workflows
+- Typer handles argument parsing and subcommand routing cleanly
+- Rich tables with color-coded priorities make output scannable
+- JSON persistence at `~/.task/tasks.json` keeps it simple — no database overhead
+- Claude Code agents (code-reviewer, test-generator) automate development workflow on the codebase itself
 
-### L6 - Claude Code + Agents
-- Building a full CLI application (Task CLI) with Claude Code
-- Agent configurations define specialized behaviors (code review, test generation)
-- Skills in Claude Code live under `.claude/skills/`
+## Multi-Agent Orchestration
 
-### L7 - Claude Agent SDK
-- Multi-agent architecture with specialized sub-agents
-- Docs researcher, repo analyzer, and web researcher work in coordination
-- The main agent orchestrates sub-agents for complex research tasks
-- Optional MCP integration (e.g., Notion) extends agent capabilities
+- Separating agents by tool access (web search vs. repo analysis vs. docs) prevents context pollution
+- The main agent delegates and synthesizes rather than doing everything itself
+- MCP integration (Notion) extends agent capabilities without changing core architecture
+- Each sub-agent has a focused system prompt — specificity beats generality for agent performance
 
-## Ideas for Future Projects
-- Build a custom skill for my own workflow
-- Create a multi-agent system for a specific use case
-- Experiment with MCP server integration
+## Ideas
+
+- Build a custom skill for automated code review with project-specific style guides
+- Extend the multi-agent system with a database researcher sub-agent
+- Add MCP server integration for Slack or Linear to the research agent
+- Create a skill that generates API documentation from source code
